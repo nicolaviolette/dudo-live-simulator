@@ -5,14 +5,14 @@ Das chilenische Würfelspiel als 3D-Kneipentisch für den Browser: Becher schüt
 ## Was drin ist
 
 - **Online mit Freunden:** Tisch eröffnen, 4-Buchstaben-Code oder Einladungslink teilen. Läuft per Peer-to-Peer (PeerJS) ohne eigenen Server. Der Browser des Hosts ist der Spielleiter.
-- **Würfel pro Person einstellbar:** In der Lobby legt der Host für jede Person einzeln fest, mit wie vielen Würfeln sie startet (1–10). Mit Calza kann man höchstens bis zur eigenen Startzahl zurückgewinnen.
-- **Hausregeln:** Asse als Joker, auf Asse bieten, Calza, Obligar (Palifico). Alle einzeln schaltbar.
+- **Würfel pro Person einstellbar:** In der Lobby legt der Host für jede Person einzeln fest, mit wie vielen Würfeln sie startet (1–10). Mit Calzo kann man höchstens bis zur eigenen Startzahl zurückgewinnen.
+- **Hausregeln:** Asse als Joker, auf Asse bieten, Calzo, Obligar (Palifico). Alle einzeln schaltbar.
 - **Bots:** Freie Plätze mit Computer-Gegnern füllen. Verliert jemand die Verbindung, kann der Host per Klick einen Bot für diese Person weiterspielen lassen. Kommt sie zurück (gleicher Tab, neu laden, gleicher Code), spielt sie wieder selbst.
 - **Avatare:** Hannchen, Hartwig, Mateo, Nanni, Pini (als Hund 🐶) und Thomas, dazu Gäste und Bot-Stammgäste.
 - **Charakter-Editor:** „＋ Selbst bauen“ im Avatar-Menü. Mensch oder Hund, Frisur, Haar-, Haut- und Augenfarbe, Bart, Brille, Oberteil mit Muster, Hose, Hut, Extras und Kopfform, mit drehbarer 3D-Vorschau und Zufalls-Knopf. Eigene Figuren werden im Browser gespeichert und an die Mitspielenden übertragen. Über ✏️ lassen sie sich später bearbeiten.
 - **Alle sehen alles, was man am Tisch sehen würde:** Wer unter den eigenen Becher luschert, kippt sichtbar den Becher an und beugt sich vor. Die Bots machen das auch.
 - **Reaktionen:** 😂 Lachen, 😏 Grinsen, 🤔 Grübeln, 😱 Schock, 😡 Wut, 😭 Heulen, 👏 Klatschen, 🍻 Prost, 🐶 Wuff. Über den Knopf „Reagieren“, die Chat-Leiste oder die Tasten 1–9. Die Figur zeigt das passende Gesicht und eine Geste, über dem Kopf erscheint das Emoji.
-- **Aufdecken der Reihe nach:** Nach „Dudo“ oder „Calza“ werden die Becher nacheinander gehoben, beginnend beim Bieter. Die Würfel jeder Person liegen sortiert in einer Reihe, passende leuchten auf, und in der Tischmitte zählt ein großer Zähler mit.
+- **Aufdecken der Reihe nach:** Nach „Dudo“ oder „Calzo“ werden die Becher nacheinander gehoben, beginnend beim Bieter. Die Würfel jeder Person liegen sortiert in einer Reihe, passende leuchten auf, und in der Tischmitte zählt ein großer Zähler mit.
 - **Sound:** Würfel klackern rhythmisch im Lederbecher, der Becher knallt auf den Tisch, „¡Dudo!“ und „¡Calzo!“ per Sprachausgabe (Pini bellt), dazu Kneipen-Atmosphäre mit Gläserklirren (🍻-Knopf).
 - **Live-Chat** mit Schnell-Emojis. Spielereignisse erscheinen ebenfalls im Chat.
 
