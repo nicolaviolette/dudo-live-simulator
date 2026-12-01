@@ -6,7 +6,7 @@ Das chilenische Würfelspiel als 3D-Kneipentisch für den Browser: Becher schüt
 
 - **Online mit Freunden:** Tisch eröffnen, 4-Buchstaben-Code oder Einladungslink teilen. Läuft per Peer-to-Peer (PeerJS) ohne eigenen Server. Der Browser des Hosts ist der Spielleiter.
 - **Würfel pro Person einstellbar:** In der Lobby legt der Host für jede Person einzeln fest, mit wie vielen Würfeln sie startet (1–10). Mit Calzo kann man höchstens bis zur eigenen Startzahl zurückgewinnen.
-- **Hausregeln:** Asse als Joker, auf Asse bieten, Calzo, Obligar (Palifico). Alle einzeln schaltbar.
+- **Hausregeln:** Adler (die Einsen) als Joker, auf Adler bieten, mit Adlern eröffnen, Calzo, Obligar (Palifico). Alle einzeln schaltbar; Standard ist alles außer Obligar.
 - **Bots:** Freie Plätze mit Computer-Gegnern füllen. Verliert jemand die Verbindung, kann der Host per Klick einen Bot für diese Person weiterspielen lassen. Kommt sie zurück (gleicher Tab, neu laden, gleicher Code), spielt sie wieder selbst.
 - **Avatare:** Hannchen, Hartwig, Mateo, Nanni, Pini (als Hund 🐶) und Thomas, dazu Gäste und Bot-Stammgäste.
 - **Charakter-Editor:** „＋ Selbst bauen“ im Avatar-Menü. Mensch oder Hund, Frisur, Haar-, Haut- und Augenfarbe, Bart, Brille, Oberteil mit Muster, Hose, Hut, Extras und Kopfform, mit drehbarer 3D-Vorschau und Zufalls-Knopf. Eigene Figuren werden im Browser gespeichert und an die Mitspielenden übertragen. Über ✏️ lassen sie sich später bearbeiten.
@@ -14,6 +14,8 @@ Das chilenische Würfelspiel als 3D-Kneipentisch für den Browser: Becher schüt
 - **Reaktionen:** 😂 Lachen, 😏 Grinsen, 🤔 Grübeln, 😱 Schock, 😡 Wut, 😭 Heulen, 👏 Klatschen, 🍻 Prost, 🐶 Wuff. Über den Knopf „Reagieren“, die Chat-Leiste oder die Tasten 1–9. Die Figur zeigt das passende Gesicht und eine Geste, über dem Kopf erscheint das Emoji.
 - **Aufdecken der Reihe nach:** Nach „Dudo“ oder „Calzo“ werden die Becher nacheinander gehoben, beginnend beim Bieter. Die Würfel jeder Person liegen sortiert in einer Reihe, passende leuchten auf, und in der Tischmitte zählt ein großer Zähler mit.
 - **Sound:** Würfel klackern rhythmisch im Lederbecher, der Becher knallt auf den Tisch, „¡Dudo!“ und „¡Calzo!“ per Sprachausgabe (Pini bellt), dazu Kneipen-Atmosphäre mit Gläserklirren (🍻-Knopf).
+- **Bestenliste:** Siege, Siegquote, Ø Platz, Siegesserie, überlebte Runden (gesamt, Ø, Rekord), Dudo-Trefferquote, Calzo-Volltreffer, gehaltene Bluffs, dazu die letzten Spiele. Gezählt wird nach dem Namen, den man am Anfang eingibt. Gespeichert wird im Browser; wer zusammen an einem Tisch sitzt, gleicht seine Spiele automatisch ab. Bots und Solo-Spiele lassen sich ein- und ausblenden.
+- **Achievements:** 🎲 Kniffel, 🛣️ Große Straße, 🏠 Full House, 🦅 Adlerhorst, 🎯 Punktlandung, 🧊 Eiskalter Bluff, 🔮 Hellseher, 🤡 Meilenweit daneben, 🕵️ Spürnase, 🤥 Lügenbaron, 📢 Großmaul, 🐦 Pechvogel, 🛡️ Unantastbar, 🔥 Comeback, 🏃 Marathon, 🐶 Hundeglück, 🥇 Der erste Sieg, 🍺 Stammgast, 👑 Seriensieger. Sie erscheinen als Einblendung für alle, die Figur jubelt mit Pokal. Am Spielende gibt es eine Statistik der Partie.
 - **Live-Chat** mit Schnell-Emojis. Spielereignisse erscheinen ebenfalls im Chat.
 
 Bedienung: Leertaste oder Klick auf den eigenen Becher = luschern. Tasten 1–9 = Reaktionen.
