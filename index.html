@@ -28,6 +28,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .loud{background:linear-gradient(#ffc56a,#e8952a);color:#2a1606;border-color:#ffd28a}.loud:hover:not(:disabled){background:linear-gradient(#ffd07f,#f0a03a)}
 .red{background:linear-gradient(#e7473d,#b52219);color:#fff;border-color:#ff8a7a}.red:hover:not(:disabled){background:linear-gradient(#f2584e,#c42a20)}
 .gold{background:linear-gradient(#f5cf55,#cf9a1c);color:#2a1606;border-color:#ffe28a}.gold:hover:not(:disabled){background:linear-gradient(#f8d867,#d9a424)}
+.blue{background:linear-gradient(#4a8fd0,#2a5f9a);color:#fff;border-color:#9cc8f5}.blue:hover:not(:disabled){background:linear-gradient(#5a9fe0,#3a6faa)}
+.purple{background:linear-gradient(#9a6ad0,#6a3aa0);color:#fff;border-color:#d0b0f5}.purple:hover:not(:disabled){background:linear-gradient(#aa7ae0,#7a4ab0)}
+.acts2 button{font-size:15px;min-height:40px}
+#decide{display:grid;gap:8px;text-align:center}#decide p{margin:0;font-weight:700}#decide .row button{font-size:15px}
+#decide .opt{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 10px;min-height:56px}#decide .opt small{font-weight:500;color:var(--mute);font-size:12px}
+#decide .loud .opt small,#decide .loud small{color:#4a2a0a}
+details.more{border-top:1px solid var(--line);margin-top:4px}details.more summary{cursor:pointer;padding:10px 0;font-weight:800;color:var(--brass)}
+.rule.sub{padding-left:28px}
+#btnCalzoAny{border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .ghost{background:transparent}
 .field{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;font-size:16px;width:100%}
 .panel{background:var(--wood);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -92,6 +101,7 @@ label.lbl{display:block;text-align:left;font-weight:700;margin:0 0 6px;font-size
 #bidcard .msg{font-weight:700;font-size:15px;padding:6px 4px}
 #bidcard.me{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 0 24px rgba(255,179,71,.35)}
 #bidcard.me .you{color:var(--brass);font-weight:800;font-size:14px}
+#rulechip{max-width:min(46vw,560px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){#bidcard .prev{display:none}#rulechip{display:none}}
 .hint:empty{display:none}
 .ctrl{display:grid;gap:10px}
@@ -128,6 +138,8 @@ label.lbl{display:block;text-align:left;font-weight:700;margin:0 0 6px;font-size
 #callout{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 34px 18px;border-radius:26px;text-align:center;pointer-events:none;box-shadow:0 20px 60px rgba(0,0,0,.55);animation:callpop 2.6s ease-out forwards;max-width:calc(100% - 20px)}
 #callout.dudo{background:linear-gradient(#e7473d,#a51c14);border:3px solid #ff9a8a;color:#fff}
 #callout.calza{background:linear-gradient(#f5cf55,#c48d14);border:3px solid #ffe9a0;color:#2a1606}
+#callout.paso{background:linear-gradient(#4a8fd0,#24578f);border:3px solid #9cc8f5;color:#fff}
+#callout.picao{background:linear-gradient(#9a6ad0,#5e3290);border:3px solid #d0b0f5;color:#fff}
 #callout .who{display:flex;align-items:center;gap:10px;font:800 20px "Figtree",system-ui,sans-serif}
 #callout .who img{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25)}
 #callout .big{font:400 clamp(56px,11vw,96px)/1 "Rye",Georgia,serif;letter-spacing:2px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
@@ -264,6 +276,18 @@ tr.me td{background:rgba(255,179,71,.12)}
       <label class="rule"><input type="checkbox" data-rule="aceOpen"><span><span class="t">Mit Adlern eröffnen</span><br><span class="d">Schon das erste Gebot einer Runde darf auf Adler gehen.</span></span></label>
       <label class="rule"><input type="checkbox" data-rule="calza"><span><span class="t">Calzo</span><br><span class="d">Statt zu bieten behaupten: Das Gebot stimmt <i>genau</i>. Richtig: ein Würfel zurück. Falsch: einer weg.</span></span></label>
       <label class="rule"><input type="checkbox" data-rule="pal"><span><span class="t">Obligar (Palifico)</span><br><span class="d">Fällt jemand zum ersten Mal auf einen Würfel, gibt es eine Runde ohne Joker, und die Augenzahl darf sich nicht ändern.</span></span></label>
+      <details class="more" id="morerules"><summary>Weitere Hausregeln</summary>
+      <label class="rule"><input type="checkbox" data-rule="falseStart"><span><span class="t">Fehlstart</span><br><span class="d">Eröffnet jemand mit Adlern, sind Adler für den Rest der Runde keine Joker.</span></span></label>
+      <label class="rule"><input type="checkbox" data-rule="calzoAny"><span><span class="t">Calzo jederzeit</span><br><span class="d">Alle außer dem letzten Bieter dürfen jederzeit Calzo rufen – nicht nur, wer dran ist.</span></span></label>
+      <label class="rule"><input type="checkbox" data-rule="calzoHalf"><span><span class="t">Calzo nur bis zur Hälfte</span><br><span class="d">Calzo ist nur erlaubt, solange noch mindestens die Hälfte aller Startwürfel im Spiel ist.</span></span></label>
+      <label class="rule"><input type="checkbox" data-rule="paso"><span><span class="t">Paso</span><br><span class="d">Einmal pro Runde statt zu bieten passen und behaupten: alle meine Würfel zeigen dasselbe (Adler zählen hier nicht als Joker). Der Nächste kann anzweifeln oder weiterbieten.</span></span></label>
+      <label class="rule sub"><input type="checkbox" data-rule="pasoFull"><span><span class="t">Full House zählt als Paso</span><br><span class="d">Bei fünf Würfeln: Drilling + Pärchen.</span></span></label>
+      <label class="rule sub"><input type="checkbox" data-rule="pasoDiff"><span><span class="t">Alle verschieden zählt als Paso</span><br><span class="d">Bei fünf Würfeln: alle Augenzahlen unterschiedlich.</span></span></label>
+      <label class="rule"><input type="checkbox" data-rule="picao"><span><span class="t">Picao</span><br><span class="d">Statt zu bieten behaupten: zwei Adler im Becher – die Spielrichtung dreht sich. Der Nächste kann anzweifeln, weiterbieten oder selbst Picao mit einem Adler mehr rufen.</span></span></label>
+      <label class="rule"><input type="checkbox" data-rule="sic"><span><span class="t">Siciliana</span><br><span class="d">Direkt nach dem Eröffnungsgebot darf der Nächste doppelt anzweifeln: Es geht um zwei Würfel, und Adler sind beim Zählen keine Joker.</span></span></label>
+      <label class="rule sub"><input type="checkbox" data-rule="oblTypes"><span><span class="t">Obligar abierto & cerrado</span><br><span class="d">Wer ins Obligar kommt, wählt: normal, abierto (alle sehen die Würfel der anderen, nur nicht die eigenen) oder cerrado (nur diese Person darf schauen).</span></span></label>
+      <label class="rule sub"><input type="checkbox" data-rule="blind"><span><span class="t">Blindes Gebot im Obligar</span><br><span class="d">Bevor jemand schaut, darf die Obligar-Person blind bieten: „3 × das, was in meinem Becher liegt“. Die Augenzahl bleibt bis zum Aufdecken verdeckt.</span></span></label>
+      </details>
       <button class="loud host-only" id="btnStart" style="width:100%;margin-top:12px">Spiel starten</button>
       <p class="wait guest-only" style="margin-top:12px">Der Host startet das Spiel …</p>
     </div>
@@ -287,13 +311,16 @@ tr.me td{background:rgba(255,179,71,.12)}
   <div id="toolbar">
     <div class="tb-l"><button id="reactbtn" aria-expanded="false">😀 <span class="lng">Reagieren</span></button><div id="reactpop" class="panel hide" role="menu"></div></div>
     <div id="waitmsg"></div>
+    <button id="btnCalzoAny" class="gold hide">¡Calzo!</button>
     <div class="tb-r"><button id="peekbtn">👀 Luschern</button></div>
   </div>
   <div id="callout" class="hide" aria-live="assertive"></div>
   <div id="bidbar" class="panel hide">
     <div id="ctrl" class="ctrl">
       <div class="qrow"><div class="q"><button id="qm" aria-label="weniger">−</button><b id="qv">1</b><button id="qp" aria-label="mehr">+</button></div><span class="muted">×</span><div class="faces" id="faces"></div></div>
+      <div id="decide" class="hide"></div>
       <div class="acts"><button class="loud" id="btnBid">Bieten</button><button class="red" id="btnDudo">¡Dudo!</button><button class="gold" id="btnCalza">¡Calzo!</button></div>
+      <div class="acts acts2" id="acts2"><button id="btnPaso" class="blue">¡Paso!</button><button id="btnPicao" class="purple">¡Picao!</button><button id="btnSic" class="red">¡Siciliana!</button></div>
       <div class="hint" id="hint"></div>
     </div>
   </div>
@@ -332,13 +359,16 @@ tr.me td{background:rgba(255,179,71,.12)}
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 /* ===================== rules.js – reine Spielregeln ===================== */
-const FACE_NAMES = {1:'Adler',2:'Zweier',3:'Dreier',4:'Vierer',5:'Fünfer',6:'Sechser'};
-const DEFAULT_RULES = {wild:true, aceBids:true, aceOpen:true, calza:true, pal:false};
+const FACE_NAMES = {0:'?',1:'Adler',2:'Zweier',3:'Dreier',4:'Vierer',5:'Fünfer',6:'Sechser'};
+/* Standard: wie ihr meistens spielt – alles an außer Obligar; Zusatzregeln aus */
+const DEFAULT_RULES = {wild:true, aceBids:true, aceOpen:true, calza:true, pal:false,
+  falseStart:false, calzoHalf:false, calzoAny:false, paso:false, pasoFull:true, pasoDiff:true, picao:false, sic:false, oblTypes:false, blind:false};
 const MAX_START = 10, MIN_START = 1, MAX_PLAYERS = 8;
 
 function totalDice(st){ return st.players.reduce((a,p)=>a+Math.max(0,p.n),0); }
 function alivePlayers(st){ return st.players.filter(p=>p.n>0); }
-function wildNow(st){ return !!st.rules.wild && !st.pal; }
+/* Adler sind Joker – außer im Obligar und nach einem Fehlstart */
+function wildNow(st){ return !!st.rules.wild && !st.pal && !st.fs; }
 
 /* zählt Würfel, die zum Gebot passen (Adler als Joker, falls aktiv) */
 function countFace(diceMap, f, wild){
@@ -351,15 +381,16 @@ function countFace(diceMap, f, wild){
 function validBid(st, q, f){
   const prev=st.bid, wild=wildNow(st), max=totalDice(st);
   if(!Number.isInteger(q) || q<1) return 'Biete mindestens einen Würfel.';
-  if(!Number.isInteger(f) || f<1 || f>6) return 'Ungültige Augenzahl.';
   if(q>max) return `Es liegen nur ${max} Würfel auf dem Tisch.`;
+  if(prev?.blind){ if(f!==0) return 'Die Augenzahl bleibt verdeckt – biete auf das, was im Becher liegt.'; return q>prev.q ? '' : `Erhöhe auf mindestens ${prev.q+1}.`; }
+  if(!Number.isInteger(f) || f<1 || f>6) return 'Ungültige Augenzahl.';
   if(st.pal){
     if(prev && f!==prev.f) return 'Obligar: Die Augenzahl bleibt diese Runde gleich.';
     return (!prev || q>prev.q) ? '' : `Erhöhe auf mindestens ${prev.q+1}.`;
   }
   if(wild && f===1){
-    if(!st.rules.aceBids) return 'Adler sind Joker, auf sie kann man nicht bieten.';
-    if(!prev && !st.rules.aceOpen) return 'Mit Adlern darf man nicht eröffnen.';
+    if(!st.rules.aceBids && !(!prev && st.rules.falseStart)) return 'Adler sind Joker, auf sie kann man nicht bieten.';
+    if(!prev && !st.rules.aceOpen && !st.rules.falseStart) return 'Mit Adlern darf man nicht eröffnen.';
   }
   if(!prev) return '';
   if(wild && st.rules.aceBids){
@@ -378,31 +409,56 @@ function minValidQ(st, f){
   return null;
 }
 
+/* nächster Spieler mit Würfeln – in der aktuellen Spielrichtung (Picao dreht sie um) */
 function nextAlive(st, idx){
-  const L=st.players.length;
-  for(let i=1;i<=L;i++){ const j=(idx+i)%L; if(st.players[j].n>0) return j; }
+  const L=st.players.length, d=st.dir===-1?-1:1;
+  for(let i=1;i<=L;i++){ const j=((idx+d*i)%L+L)%L; if(st.players[j].n>0) return j; }
   return idx;
 }
 
+/* Calzo erlaubt? (am Zug, oder bei „Calzo jederzeit“ alle außer dem Bieter) */
 function canCalza(st, pid){
-  if(!st.rules.calza || st.phase!=='bidding' || !st.bid) return false;
+  if(!st.rules.calza || st.phase!=='bidding' || !st.bid || st.claim || st.modePending || st.blindPending) return false;
+  if(st.rules.calzoHalf && totalDice(st)*2 < (st.startTotal||0)) return false;
+  const p=st.players.find(x=>x.id===pid); if(!p || p.n<=0) return false;
+  if(st.rules.calzoAny) return pid!==st.bid.by;
   return st.players[st.turn]?.id===pid;
+}
+const canPaso=(st,pid)=>!!(st.rules.paso && st.bid && !st.pasoUsed?.[pid] && !st.modePending && !st.blindPending);
+const canPicao=(st)=>!!(st.rules.picao && st.bid && !st.bid.blind && !st.modePending && !st.blindPending);
+const canSic=(st)=>!!(st.rules.sic && st.bid && !st.bid.blind && !st.claim && st.nBids===1 && !st.pal);
+
+/* Paso: alle Würfel gleich (Adler zählen hier als eigene Augenzahl) – optional Full House / alle verschieden */
+function isPasoHand(d,full,diff){
+  const c={}; for(const v of d) c[v]=(c[v]||0)+1; const k=Object.values(c).sort((a,b)=>a-b);
+  if(d.length>=2 && k.length===1) return true;
+  if(diff && d.length===5 && k.length===5) return true;
+  return !!full && d.length===5 && k.length===2 && k[0]===2 && k[1]===3;
 }
 
 function rulesSummary(r){
   const on=[];
   if(r.wild) on.push('Adler sind Joker'); if(r.wild && r.aceBids) on.push(r.aceOpen?'auf Adler bieten & eröffnen':'auf Adler bieten');
-  if(r.calza) on.push('Calzo'); if(r.pal) on.push('Obligar');
+  if(r.wild && r.falseStart) on.push('Fehlstart');
+  if(r.calza) on.push(r.calzoAny?'Calzo jederzeit':'Calzo'); if(r.calza && r.calzoHalf) on.push('Calzo nur bis zur Hälfte');
+  if(r.pal) on.push(r.oblTypes?'Obligar (normal/abierto/cerrado)':'Obligar'); if(r.pal && r.blind) on.push('blindes Gebot');
+  if(r.paso) on.push('Paso'); if(r.picao) on.push('Picao'); if(r.sic) on.push('Siciliana');
   return on.length ? on.join(' · ') : 'Grundregeln';
 }
 
-function bidText(b){ return b ? `${b.q} × ${FACE_NAMES[b.f]}` : ''; }
+function bidText(b){ return b ? `${b.q} × ${b.blind?'? (blind)':FACE_NAMES[b.f]}` : ''; }
 
-/* Zeitplan fürs Aufdecken: Becher nacheinander ab dem Bieter, Treffer werden einzeln gezählt (Sekunden) */
+/* welche Würfel beim Aufdecken aufleuchten */
+function resultMatch(r){
+  if(r.claim) return r.claim.t==='paso' ? (()=>!!r.claim.ok) : (v=>v===1);
+  return v=>v===r.f||(r.wild&&r.f!==1&&v===1);
+}
+/* Zeitplan fürs Aufdecken: Becher nacheinander ab dem Bieter, Treffer werden einzeln gezählt (Sekunden).
+   Bei Paso/Picao wird nur der Becher der Person gehoben, die etwas behauptet hat. */
 function revealPlan(result, players){
-  const ids=players.map(p=>p.id).filter(id=>result.dice[id]);
+  const ids=players.map(p=>p.id).filter(id=>result.dice[id] && (!result.only || id===result.only));
   const bi=ids.indexOf(result.bidder), order=bi<0?ids:[...ids.slice(bi),...ids.slice(0,bi)];
-  const match=v=>v===result.f||(result.wild&&result.f!==1&&v===1);
+  const match=resultMatch(result);
   const hitsOf=id=>result.dice[id].filter(match).length, totalHits=order.reduce((a,id)=>a+hitsOf(id),0);
   const perHit=totalHits>16?Math.max(0.1,3.5/totalHits):0.22, perPlayer=order.length>5?0.7:0.95;
   let t=1.1; const steps=[];
@@ -428,9 +484,27 @@ function botDecide(st, me, dice, rng=Math.random){
   const bold=((h%100)/100)*0.18;             // 0..0.18
   const bid=st.bid;
 
+  // Behauptung (Paso/Picao) des Vorgängers anzweifeln?
+  if(st.claim){
+    const cp=st.players.find(p=>p.id===st.claim.by), k=cp?.n||0;
+    const pTrue = st.claim.t==='paso' ? Math.min(1,Math.pow(1/6,Math.max(0,k-1))*(k>=2?1:0)+(st.rules.pasoFull&&k===5?0.04:0)+(st.rules.pasoDiff&&k===5?0.09:0))
+                                      : binomTail(k,st.claim.n,1/6);
+    if(pTrue < 0.35+(rng()-0.5)*0.2) return {t:'dudo'};
+  }
+  // ehrlicher Paso, wenn die eigenen Würfel passen
+  if(bid && canPaso(st,me.id) && isPasoHand(dice,st.rules.pasoFull,st.rules.pasoDiff) && rng()<0.7) return {t:'paso'};
+  // Picao, wenn genug Adler im Becher liegen
+  if(bid && canPicao(st) && dice.filter(v=>v===1).length>=(st.picaoN||2) && rng()<0.4) return {t:'picao'};
+  // blind geboten: nur die Anzahl kann steigen
+  if(bid && bid.blind){
+    const p=binomTail(Math.max(0,total-1),bid.q,1/6);
+    return p<0.4+(rng()-0.5)*0.15 ? {t:'dudo'} : {t:'bid',q:bid.q+1,f:0};
+  }
+
   if(bid){
     const pt=pAtLeast(bid.q,bid.f);
-    if(st.rules.calza && !st.pal && me.n<me.start){
+    if(canSic(st) && pt<0.12 && rng()<0.6) return {t:'sic'};
+    if(canCalza(st,me.id) && !st.pal && me.n<me.start){
       const pe=binomExact(unk,bid.q-mine(bid.f),pf(bid.f));
       if(pe>0.3 && pe>1-pt-0.1 && rng()<0.55) return {t:'calza'};
     }
@@ -615,6 +689,7 @@ class DudoHost {
     const st=this.st; if(st.phase!=='lobby' || st.players.length<2) return false;
     st.players.forEach(p=>{p.n=p.start; p.palUsed=false;});
     st.round=0; st.winner=null; st.result=null; st.log=[];
+    st.startTotal=totalDice(st);
     st.next={starter:Math.floor(Math.random()*st.players.length), pal:false};
     st.gid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     this.gs={}; this.outOrder=[];
@@ -625,9 +700,13 @@ class DudoHost {
   startRound(){
     const st=this.st;
     st.round++; st.bid=null; st.bids=[]; st.result=null; st.lastAct=null;
+    st.claim=null; st.pasoUsed={}; st.picaoN=2; st.nBids=0; st.dir=1; st.fs=false; st.opened=null;
     st.pal=!!st.next?.pal; st.turn=st.next?.starter ?? st.turn; st.next=null;
     if(!(st.players[st.turn]?.n>0)) st.turn=nextAlive(st,st.turn);
     st.palBy = st.pal ? st.players[st.turn].id : null;
+    st.oblMode='normal';
+    st.modePending=!!(st.pal && st.rules.oblTypes);
+    st.blindPending=!!(st.pal && st.rules.blind);
     this.dice={};
     for(const p of st.players) if(p.n>0 && this.gs?.[p.id]) this.gs[p.id].rounds++;
     for(const p of st.players) if(p.n>0) this.dice[p.id]=Array.from({length:p.n},()=>rollDie(this.rng));
@@ -637,55 +716,115 @@ class DudoHost {
     for(const id in this.dice) this.o.emitDice(id,{round:st.round,dice:this.dice[id]});
     this.wait(ROLL_MS,()=>{ st.phase='bidding'; this.publish(); this.scheduleBot();
       // Bots schauen auch mal unter ihren Becher (nur fürs Auge)
-      const fx=this.o.emitFx; if(fx) for(const p of st.players) if(p.bot && p.n>0 && Math.random()<0.8){ const r=st.round, d=300+Math.random()*2500;
+      const fx=this.o.emitFx; if(fx && !st.pal) for(const p of st.players) if(p.bot && p.n>0 && Math.random()<0.8){ const r=st.round, d=300+Math.random()*2500;
         this.delay(()=>{ if(st.round!==r||st.phase!=='bidding') return; fx(p.id,'peek',true); this.delay(()=>fx(p.id,'peek',false),(900+Math.random()*900)/this.speed); },d/this.speed); }
     });
   }
+  turnOn(){ const st=this.st; st.turn=nextAlive(st,st.turn); st.actSeq++; }
   act(pid,a){
     const st=this.st;
     if(st.phase!=='bidding') return 'Gerade nicht.';
+    // Calzo jederzeit: auch außerhalb des eigenen Zugs
+    if(a.t==='calza' && st.rules.calzoAny && st.players[st.turn]?.id!==pid){
+      if(!canCalza(st,pid)) return 'Calzo ist gerade nicht erlaubt.';
+      this.resolve('calza',pid); return '';
+    }
     const p=st.players[st.turn]; if(!p || p.id!==pid) return 'Du bist nicht dran.';
+    // Obligar: erst die Art wählen, dann (optional) blind bieten
+    if(st.modePending){
+      if(a.t!=='mode' || !['normal','abierto','cerrado'].includes(a.m)) return 'Erst die Art des Obligar wählen.';
+      st.modePending=false; st.oblMode=a.m; this.turnOnNoMove(pid,{t:'mode',m:a.m});
+      this.log(a.m==='normal'?`${p.name} spielt ein normales Obligar.`:a.m==='abierto'?`${p.name} wählt Obligar abierto: Alle sehen die Würfel der anderen, aber nicht die eigenen.`:`${p.name} wählt Obligar cerrado: Nur ${p.name} darf unter den Becher schauen.`);
+      if(a.m==='abierto' && this.o.emitOpen){ for(const q of st.players) if(q.n>0){ const map={}; for(const id in this.dice) if(id!==q.id) map[id]=this.dice[id]; this.o.emitOpen(q.id,{round:st.round,dice:map}); } }
+      this.publish(); this.scheduleBot(); return '';
+    }
+    if(st.blindPending){
+      if(a.t==='look'){ st.blindPending=false; this.turnOnNoMove(pid,{t:'look'}); this.log(`${p.name} schaut nach und bietet normal.`); this.publish(); this.scheduleBot(); return ''; }
+      if(a.t!=='blind') return 'Erst entscheiden: blind bieten oder nachschauen.';
+      const q=a.q|0; if(q<1||q>totalDice(st)) return 'Ungültige Anzahl.';
+      st.blindPending=false; st.bid={q,f:0,by:pid,blind:true,owner:pid}; st.nBids=1; st.bids=[{by:pid,q,f:0}];
+      this.turnOn(); st.lastAct={seq:st.actSeq,t:'bid',by:pid,q,f:0,blind:true};
+      this.log(`${p.name} bietet blind: ${q} × das, was im eigenen Becher liegt.`);
+      const g=this.gs?.[pid]; if(g) g.bids++;
+      this.publish(); this.scheduleBot(); return '';
+    }
     if(a.t==='bid'){
       const q=a.q|0, f=a.f|0, err=validBid(st,q,f); if(err) return err;
-      st.bid={q,f,by:pid}; st.bids=[...(st.bids||[]),{by:pid,q,f}].slice(-12); st.actSeq++; st.lastAct={seq:st.actSeq,t:'bid',by:pid,q,f};
+      const opening=!st.bid;
+      st.bid={q,f,by:pid, ...(st.bid?.blind?{blind:true,owner:st.bid.owner}:{})}; st.claim=null; st.nBids++;
+      if(opening && f===1 && st.rules.falseStart && st.rules.wild && !st.pal){ st.fs=true; this.log('Fehlstart! Mit Adlern eröffnet – Adler sind diese Runde keine Joker.'); }
+      st.bids=[...(st.bids||[]),{by:pid,q,f}].slice(-12);
+      this.turnOn(); st.lastAct={seq:st.actSeq,t:'bid',by:pid,q,f};
       this.log(`${p.name}: ${bidText(st.bid)}`);
       const g=this.gs?.[pid]; if(g){ g.bids++; const tot=totalDice(st); if(tot>=6 && q>tot*0.6) this.award(pid,'grossmaul'); }
-      st.turn=nextAlive(st,st.turn); this.publish(); this.scheduleBot(); return '';
+      this.publish(); this.scheduleBot(); return '';
     }
-    if(a.t==='dudo' || a.t==='calza'){
+    if(a.t==='paso'){
+      if(!canPaso(st,pid)) return 'Paso geht gerade nicht.';
+      st.pasoUsed={...st.pasoUsed,[pid]:true}; st.claim={t:'paso',by:pid};
+      this.turnOn(); st.lastAct={seq:st.actSeq,t:'paso',by:pid};
+      this.log(`${p.name} ruft PASO – behauptet, alle Würfel zeigen dasselbe.`);
+      this.publish(); this.scheduleBot(); return '';
+    }
+    if(a.t==='picao'){
+      if(!canPicao(st)) return 'Picao geht gerade nicht.';
+      const n=st.picaoN||2; st.picaoN=n+1; st.claim={t:'picao',by:pid,n}; st.dir=st.dir===-1?1:-1;
+      this.turnOn(); st.lastAct={seq:st.actSeq,t:'picao',by:pid,n};
+      this.log(`${p.name} ruft PICAO – behauptet ${n} Adler im Becher. Die Richtung dreht sich!`);
+      this.publish(); this.scheduleBot(); return '';
+    }
+    if(a.t==='sic'){
+      if(!canSic(st)) return 'Siciliana geht nur direkt nach dem Eröffnungsgebot.';
+      this.resolve('sic',pid); return '';
+    }
+    if(a.t==='dudo'){
       if(!st.bid) return 'Es gibt noch kein Gebot.';
-      if(a.t==='calza' && !canCalza(st,pid)) return 'Calzo ist nicht erlaubt.';
-      this.resolve(a.t,pid); return '';
+      this.resolve('dudo',pid); return '';
+    }
+    if(a.t==='calza'){
+      if(!canCalza(st,pid)) return 'Calzo ist gerade nicht erlaubt.';
+      this.resolve('calza',pid); return '';
     }
     return 'Unbekannte Aktion.';
   }
+  turnOnNoMove(pid,act){ const st=this.st; st.actSeq++; st.lastAct={seq:st.actSeq,by:pid,...act}; }
   resolve(t, caller){
-    const st=this.st, {q,f,by}=st.bid, wild=wildNow(st);
-    const count=countFace(this.dice,f,wild);
-    let target, other, delta=-1;
-    if(t==='dudo'){ const truth=count>=q; target=truth?caller:by; other=truth?by:caller; }
-    else { target=caller; other=by; delta = count===q ? 1 : -1; }
+    const st=this.st, claim=(t==='dudo' && st.claim)?st.claim:null;
+    let {q,f,by}=st.bid, wild=wildNow(st), count, target, other, delta=-1, only=null, ok=null, doubtRight;
+    if(st.bid.blind) f=(this.dice[st.bid.owner]||[1])[0];
+    if(claim){
+      const d=this.dice[claim.by]||[]; only=claim.by; by=claim.by; wild=false;
+      if(claim.t==='paso'){ ok=isPasoHand(d,st.rules.pasoFull,st.rules.pasoDiff); count=d.length; q=d.length; const c={}; for(const v of d) c[v]=(c[v]||0)+1; f=+Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||1; }
+      else { count=d.filter(v=>v===1).length; q=claim.n; f=1; ok=count>=claim.n; }
+      target=ok?caller:claim.by; other=ok?claim.by:caller; doubtRight=!ok;
+    } else if(t==='dudo'||t==='sic'){
+      if(t==='sic'){ wild=false; delta=-2; }
+      count=countFace(this.dice,f,wild); const truth=count>=q; target=truth?caller:by; other=truth?by:caller; doubtRight=!truth;
+    } else { count=countFace(this.dice,f,wild); target=caller; other=by; delta = count===q ? 1 : -1; }
     const tp=this.P(target), before=tp.n;
     tp.n=Math.max(0,Math.min(tp.start,tp.n+delta));
     const applied=tp.n-before;
     const aliveAfter=alivePlayers(st).length;
     let pal=false;
     if(st.rules.pal && delta<0 && tp.n===1 && !tp.palUsed && aliveAfter>2){ pal=true; tp.palUsed=true; }
+    st.dir=1;
     const tIdx=st.players.indexOf(tp), oIdx=st.players.findIndex(x=>x.id===other);
     const starter = tp.n>0 ? tIdx : (oIdx>=0 && st.players[oIdx].n>0 ? oIdx : nextAlive(st,tIdx));
     st.next={starter,pal};
-    st.actSeq++; st.lastAct={seq:st.actSeq,t,by:caller};
-    st.result={dice:_clone(this.dice),q,f,count,t,caller,bidder:by,target,delta,applied,wild,correct: t==='dudo' ? count<q : count===q};
+    st.actSeq++; st.lastAct={seq:st.actSeq,t,by:caller,claim:claim?claim.t:null};
+    st.result={dice:_clone(this.dice),q,f,count,t,caller,bidder:by,target,delta,applied,wild,only,blind:!!st.bid.blind,
+      claim:claim?{t:claim.t,by:claim.by,n:claim.n||0,ok}:null, correct: t==='calza' ? count===q : !!doubtRight};
     const cn=this.P(caller).name;
-    if(t==='dudo') this.log(`${cn} ruft DUDO! Es liegen ${count} × ${FACE_NAMES[f]}.`);
-    else this.log(`${cn} ruft CALZO! Es liegen ${count} × ${FACE_NAMES[f]}.`);
-    let msg = delta>0 ? (applied>0?`${tp.name} bekommt einen Würfel zurück.`:`${tp.name} hatte recht, hat aber schon alle Würfel.`) : `${tp.name} verliert einen Würfel.`;
+    if(claim) this.log(`${cn} zweifelt ${claim.t==='paso'?'den Paso':'den Picao'} von ${this.P(claim.by).name} an – ${ok?'er stimmt!':'gelogen!'}`);
+    else if(t==='calza') this.log(`${cn} ruft CALZO! Es liegen ${count} × ${FACE_NAMES[f]}.`);
+    else this.log(`${cn} ruft ${t==='sic'?'SICILIANA':'DUDO'}! Es liegen ${count} × ${FACE_NAMES[f]}${st.bid.blind?' (blind geboten)':''}.`);
+    let msg = delta>0 ? (applied>0?`${tp.name} bekommt einen Würfel zurück.`:`${tp.name} hatte recht, hat aber schon alle Würfel.`) : `${tp.name} verliert ${-applied===2?'zwei Würfel':'einen Würfel'}.`;
     if(tp.n===0) msg+=` ${tp.name} ist raus.`;
     this.log(msg);
-    st.phase='reveal'; this.publish();
+    st.phase='reveal'; st.claim=null; st.modePending=false; st.blindPending=false; this.publish();
     // Statistik & Achievements dieser Runde (verkündet erst nach dem Aufdecken)
     const plan=revealPlan(st.result,st.players);
-    this.roundStats(t,caller,by,q,f,count,wild,tp,applied);
+    this.roundStats(t==='sic'?'dudo':t,caller,by,q,f,count,wild,tp,applied,doubtRight,claim);
     const rnd=st.round; this.delay(()=>{ if(this.st.round===rnd) this.roundAchievements(); }, (plan.end*1000+400)/this.speed);
     this.wait((plan.end+3.4)*1000,()=>{
       if(alivePlayers(st).length<=1){
@@ -702,13 +841,14 @@ class DudoHost {
     this.log(`🏆 ${p.name}: ${A.icon} ${A.name}`);
     this.o.emitAch&&this.o.emitAch({pid,name:p.name,id});
   }
-  roundStats(t,caller,by,q,f,count,wild,tp,applied){
+  roundStats(t,caller,by,q,f,count,wild,tp,applied,doubtRight,claim){
     const st=this.st, G=id=>this.gs?.[id]; if(!this.gs) return;
     const gc=G(caller), gb=G(by);
     this.pending=[];
     if(t==='dudo'){
       gc.dudo++;
-      if(count<q){ gc.dudoOk++; gb.caught++; if(gc.dudoOk===3) this.pending.push([caller,'spuernase']); if(gb.caught===3) this.pending.push([by,'luegenbaron']); }
+      if(claim){ if(doubtRight){ gc.dudoOk++; gb.caught++; } else gb.bluffs++; }
+      else if(doubtRight){ gc.dudoOk++; gb.caught++; if(gc.dudoOk===3) this.pending.push([caller,'spuernase']); if(gb.caught===3) this.pending.push([by,'luegenbaron']); }
       else { gb.bluffs++; if(count===q) this.pending.push([by,'punkt']);
         const own=(this.dice[by]||[]).filter(v=>v===f||(wild&&f!==1&&v===1)).length; if(own===0) this.pending.push([by,'eiskalt']); }
     } else {
@@ -719,7 +859,7 @@ class DudoHost {
     if(applied>0) gt.won++;
     gt.minN=Math.min(gt.minN,tp.n);
     if(tp.n===0) this.outOrder.push(tp.id);
-    for(const id in this.dice) for(const a of handAchievements(this.dice[id])) this.pending.push([id,a]);
+    for(const id of (claim?[claim.by]:Object.keys(this.dice))) for(const a of handAchievements(this.dice[id]||[])) this.pending.push([id,a]);
   }
   roundAchievements(){ const list=this.pending||[]; this.pending=[]; for(const [id,a] of list) this.award(id,a); if(list.length) this.publish(); }
   finishGame(){
@@ -749,8 +889,10 @@ class DudoHost {
     const think=1100+Math.random()*1700+(st.bid?400:0);
     this.wait(think,()=>{
       const cur=st.players[st.turn]; if(!cur || cur.id!==p.id || !p.bot) return;
+      if(st.modePending){ const r=Math.random(); this.act(p.id,{t:'mode',m:r<0.5?'normal':r<0.75?'abierto':'cerrado'}); return; }
+      if(st.blindPending){ if(Math.random()<0.3) this.act(p.id,{t:'blind',q:Math.max(1,Math.round(totalDice(st)/6))}); else this.act(p.id,{t:'look'}); return; }
       let d=botDecide(st,p,this.dice[p.id]||[]);
-      if(this.act(p.id,d)) this.act(p.id, st.bid?{t:'dudo'}:{t:'bid',q:1,f:wildNow(st)?2:1});
+      if(this.act(p.id,d)){ const m=minValidQ(st,st.bid?.blind?0:2); if(this.act(p.id, st.bid?{t:'dudo'}:{t:'bid',q:m||1,f:2})) this.act(p.id,{t:'dudo'}); }
     });
   }
   backToLobby(){
@@ -1443,6 +1585,7 @@ const Scene3D = (()=>{
   /* ---------- Würfel ---------- */
   const PIPS={1:[[.5,.5]],2:[[.28,.28],[.72,.72]],3:[[.27,.27],[.5,.5],[.73,.73]],4:[[.28,.28],[.72,.28],[.28,.72],[.72,.72]],5:[[.27,.27],[.73,.27],[.5,.5],[.27,.73],[.73,.73]],6:[[.28,.24],[.72,.24],[.28,.5],[.72,.5],[.28,.76],[.72,.76]]};
   function drawFace(g,s,f,x=0,y=0,bg='#fbf7ee',pip='#1b1b1b'){
+    if(!PIPS[f]){ g.fillStyle='#3a2618'; g.beginPath(); g.roundRect(x+s*0.04,y+s*0.04,s*0.92,s*0.92,s*0.18); g.fill(); g.fillStyle='#e8c89a'; g.font=`800 ${Math.round(s*0.6)}px "Figtree",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('?',x+s/2,y+s*0.54); return; }
     g.fillStyle=bg; g.beginPath(); g.roundRect(x+s*0.04,y+s*0.04,s*0.92,s*0.92,s*0.18); g.fill();
     for(const [px,py] of PIPS[f]){ g.fillStyle=f===1?'#c8202a':pip; g.beginPath(); g.arc(x+px*s,y+py*s,f===1?s*0.15:s*0.085,0,Math.PI*2); g.fill(); }
   }
@@ -1562,7 +1705,7 @@ const Scene3D = (()=>{
   function drawCount(g,w,h,n,f){ g.fillStyle='rgba(24,16,12,.88)'; g.beginPath(); g.roundRect(6,6,w-12,h-12,40); g.fill(); g.strokeStyle='#ffb347'; g.lineWidth=6; g.stroke();
     g.fillStyle='#ffcf7a'; g.font='900 96px "Figtree",sans-serif'; g.textAlign='right'; g.textBaseline='middle'; g.fillText(n+' ×',w/2+18,h/2+6); drawFace(g,104,f,w/2+30,h/2-52,'#fbf7ee','#1b1b1b'); }
   function drawBubble(g,w,h,kind,q,f,name){
-    const col= kind==='dudo'?'#d6312a':kind==='calza'?'#e0a524':'#fffaf0', ink=kind==='bid'?'#2a1a10':kind==='calza'?'#2a1606':'#fff';
+    const col= {dudo:'#d6312a',sic:'#a51c14',calza:'#e0a524',paso:'#2f6faa',picao:'#7c4fa0'}[kind]||'#fffaf0', ink=kind==='bid'?'#2a1a10':kind==='calza'?'#2a1606':'#fff';
     const bh=h-38;
     g.fillStyle=col; g.beginPath(); g.roundRect(8,8,w-16,bh,34); g.fill(); g.beginPath(); g.moveTo(w/2-22,bh+6); g.lineTo(w/2,h-4); g.lineTo(w/2+22,bh+6); g.fill();
     g.strokeStyle='rgba(0,0,0,.35)'; g.lineWidth=4; g.beginPath(); g.roundRect(8,8,w-16,bh,34); g.stroke();
@@ -1570,7 +1713,8 @@ const Scene3D = (()=>{
     g.fillText(String(name||'').slice(0,16)+(kind==='bid'?' bietet':' ruft'),w/2,46); g.globalAlpha=1;
     const cy=8+bh*0.62;
     if(kind==='bid'){ g.font='900 76px "Figtree",sans-serif'; g.textAlign='right'; g.fillText(q+' ×',w/2+4,cy+4); drawFace(g,86,f,w/2+14,cy-43,'#fff','#222'); g.lineWidth=4; g.strokeStyle='#2a1a10'; g.beginPath(); g.roundRect(w/2+17,cy-40,80,80,15); g.stroke(); }
-    else { g.font='900 72px "Rye","Figtree",serif'; g.textAlign='center'; g.fillText(kind==='dudo'?'¡DUDO!':'¡CALZO!',w/2,cy+4); }
+    else if(kind==='picao'){ g.font='900 60px "Rye","Figtree",serif'; g.textAlign='center'; g.fillText('¡PICAO!',w/2,cy-10); g.font='800 30px "Figtree",sans-serif'; g.fillText(q+' Adler im Becher',w/2,cy+38); }
+    else { const t={dudo:'¡DUDO!',calza:'¡CALZO!',paso:'¡PASO!',sic:'¡SICILIANA!'}[kind]; g.font=`900 ${t.length>8?50:72}px "Rye","Figtree",serif`; g.textAlign='center'; g.fillText(t,w/2,cy+4); }
   }
 
 
@@ -1674,14 +1818,14 @@ const Scene3D = (()=>{
       if(!aliveIds.includes(localId)) setTimeout(()=>onDone&&onDone(),dur*1000);
     },
     showMyDice(dice){ const me=S(localId); if(me && !me.shaking) placeDice(me,dice); },
-    bubble(id,kind,q,f,secs=3.2,name=''){ const s=S(id); if(!s) return; if(kind==='bid') for(const o of seats) if(o!==s && o.bubbleKind==='bid') o.bubble.visible=false; s.bubbleKind=kind; s.bubble.userData.redraw(kind,q,f,name); s.bubble.visible=!s.isLocal; s.bubbleUntil=tNow+secs; s.bubble.scale.multiplyScalar(0.01); const sc=s.bubble.scale; tween(0.35,p=>{ const k=0.16*(0.2+0.8*easeOut(p))+Math.sin(p*Math.PI)*0.03; sc.set(k*320/230,k,1); }); if(kind!=='bid') s.av.setMood(kind==='dudo'?'angry':'shock',2,tNow); else s.av.setMood('happy',1.2,tNow); },
+    bubble(id,kind,q,f,secs=3.2,name=''){ const s=S(id); if(!s) return; if(kind==='bid') for(const o of seats) if(o!==s && o.bubbleKind==='bid') o.bubble.visible=false; s.bubbleKind=kind; s.bubble.userData.redraw(kind,q,f,name); s.bubble.visible=!s.isLocal; s.bubbleUntil=tNow+secs; s.bubble.scale.multiplyScalar(0.01); const sc=s.bubble.scale; tween(0.35,p=>{ const k=0.16*(0.2+0.8*easeOut(p))+Math.sin(p*Math.PI)*0.03; sc.set(k*320/230,k,1); }); if(kind==='dudo'||kind==='sic') s.av.setMood('angry',2,tNow); else if(kind==='bid') s.av.setMood('happy',1.2,tNow); else s.av.setMood(kind==='calza'?'shock':'smirk',2,tNow); },
     setPeek(on){ peek=!!on; },
     get peeking(){ return peek; },
     /* Aufdecken: Becher nacheinander heben (ab dem Bieter), Würfel als Reihe, Zähler in der Tischmitte */
     reveal(result,players,cb={}){
       peek=false; revealCam=1; clearTimers();
       const plan=revealPlan(result,players);
-      const match=v=>v===result.f||(result.wild&&result.f!==1&&v===1);
+      const match=resultMatch(result);
       for(const s of seats){ const d=result.dice[s.id]; if(!d) continue; if(!s.isLocal || !s.diceG.children.length) placeDice(s,d); s.remotePeek=false; }
       let total=0; centerSprite.userData.redraw(0,result.f);
       later(plan.steps[0]?.t-0.3||0.8,()=>{ centerSprite.visible=true; });
@@ -1707,6 +1851,11 @@ const Scene3D = (()=>{
         cb.onDone&&cb.onDone();
       });
       return plan.end;
+    },
+    /* Obligar abierto: die Würfel der anderen offen vor ihnen auslegen */
+    openOthers(map){
+      for(const s of seats){ const d=map[s.id]; if(!d||s.isLocal) continue; placeDice(s,d); arrangeRow(s); const R=s.cupRig;
+        tween(0.55,p=>{ const e=easeOut(p); R.position.set(CUP_X-0.3*e,TABLE_Y,CUP_Z-0.26*e); R.rotation.set(0,0,0); },null); s.opened=true; }
     },
     /* jemand anderes schaut unter seinen Becher */
     setRemotePeek(id,on){ const s=S(id); if(s && !s.isLocal) s.remotePeek=!!on; },
@@ -1934,7 +2083,7 @@ function newCode(){ return Array.from({length:4},()=>CODE_ALPHA[Math.floor(Math.
 async function startHost(solo){
   if(!readName()) return; Sound.unlock();
   let code=newCode();
-  App.host=new DudoHost({code,hostId:App.pid,emitState:onHostState,emitDice:onHostDice,emitFx:hostFx,emitAch:hostAch,emitRecord:hostRecord,career:n=>careerOf(Records.all(),n),speed:+(new URLSearchParams(location.search).get('speed'))||1});
+  App.host=new DudoHost({code,hostId:App.pid,emitState:onHostState,emitDice:onHostDice,emitFx:hostFx,emitOpen:hostOpen,emitAch:hostAch,emitRecord:hostRecord,career:n=>careerOf(Records.all(),n),speed:+(new URLSearchParams(location.search).get('speed'))||1});
   if(!solo){
     if(!Net.available()){ $('#homeerr').textContent='Online-Modus nicht verfügbar (PeerJS lädt nicht). Probier „Solo gegen Bots“.'; return; }
     $('#homeerr').textContent='Tisch wird geöffnet …';
@@ -1988,6 +2137,7 @@ function cleanAv(a){ if(typeof a==='string') return AVATARS[a]&&!AVATARS[a].bot?
 function hostFx(pid,kind,on){ if(App.net) App.net.broadcast({type:'fx',pid,kind,on}); onFx(pid,kind,on); }
 const emoteAt={};
 function hostEmote(pid,e){ if(!EMOTES[e]) return; const now=Date.now(); if(now-(emoteAt[pid]||0)<600) return; emoteAt[pid]=now; if(App.net) App.net.broadcast({type:'emote',pid,e}); onEmote(pid,e); }
+function hostOpen(id,d){ if(id===App.pid) return onOpen(d); const c=App.conns.get(id); if(c&&App.net) App.net.send(c,{type:'open',...d}); }
 function hostAch(a){ if(App.net) App.net.broadcast({type:'ach',...a}); onAch(a); }
 function hostRecord(rec){ Records.merge([rec]); App.lastRecord=sanitizeRecord(rec); if(App.net) App.net.broadcast({type:'record',rec}); Board.refresh(); }
 function onAch(a){
@@ -2009,6 +2159,7 @@ function clientOnData(d){
   else if(d.type==='fx') onFx(d.pid,d.kind,d.on);
   else if(d.type==='emote') onEmote(d.pid,d.e);
   else if(d.type==='ach') onAch(d);
+  else if(d.type==='open') onOpen(d);
   else if(d.type==='record'){ Records.merge([d.rec]); App.lastRecord=sanitizeRecord(d.rec); Board.refresh(); }
   else if(d.type==='records'){ Records.merge(d.list); Board.refresh(); if(!App.sentRecs){ App.sentRecs=true; App.net.send({type:'records',list:Records.recent(150)}); } }
   else if(d.type==='chatlog') (d.list||[]).forEach(m=>onChat(m,true));
@@ -2037,6 +2188,21 @@ function sendPeek(on){ if(isHost()) hostFx(App.pid,'peek',on); else App.net&&App
 function onFx(pid,kind,on){ if(kind==='peek' && pid!==App.pid){ Scene3D.setRemotePeek(pid,on); if(on) Sound.peek(); } }
 
 /* ---------- Zustand verarbeiten ---------- */
+function onOpen(d){ App.opened=d; if(App.st?.round===d.round){ Scene3D.openOthers(d.dice); renderOpenPanel(); } }
+function renderOpenPanel(){
+  const st=App.st, d=App.opened; if(!st||!d||d.round!==st.round||st.phase!=='bidding'||st.oblMode!=='abierto'){ return; }
+  $('#reveal').innerHTML=`<h3>Obligar abierto</h3><p class="muted small" style="text-align:center;margin:0 0 6px">Du siehst die Würfel der anderen – deine eigenen nicht.</p><ul>${st.players.filter(p=>d.dice[p.id]).map(p=>`<li><span class="nm">${esc(p.name)}</span>${[...d.dice[p.id]].sort((a,b)=>a-b).map(v=>svgDie(v)).join('')}</li>`).join('')}</ul>`;
+  $('#reveal').classList.remove('hide');
+}
+/* darf ich gerade unter meinen Becher schauen? */
+function peekAllowed(st,meP){
+  if(!meP||meP.n<=0||!['rolling','bidding'].includes(st.phase)||App.rolling) return false;
+  if(st.modePending||st.blindPending) return false;
+  if(st.pal&&st.oblMode==='abierto') return false;
+  if(st.pal&&st.oblMode==='cerrado'&&st.palBy!==App.pid) return false;
+  if(st.bid?.blind&&st.bid.owner===App.pid) return false;
+  return true;
+}
 function onDice(d){ App.myDice=d; if(!App.rolling && App.st && App.st.round===d.round) Scene3D.showMyDice(d.dice); renderHud(); }
 function onState(st){
   const prev=App.st; App.st=st;
@@ -2066,11 +2232,13 @@ function onState(st){
   if(st.lastAct && st.lastAct.seq!==App.actSeq){
     App.actSeq=st.lastAct.seq; const a=st.lastAct;
     if(a.t==='bid'){ Scene3D.bubble(a.by,'bid',a.q,a.f,600,pname(a.by)); Sound.bid(); setTimeout(()=>{ const c=$('#bidcard'); c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); },30); }
-    else if(a.t==='dudo'||a.t==='calza'){
-      Scene3D.bubble(a.by,a.t,0,0,3,pname(a.by)); a.t==='dudo'?Sound.dudo():Sound.calza(); showCallout(a,st);
+    else if(a.t==='paso'||a.t==='picao'){ Scene3D.bubble(a.by,a.t,a.n||0,0,600,pname(a.by)); Sound.calza(); showCallout(a,st); Sound.speak(a.t==='paso'?'¡Paso!':'¡Picao!',1); }
+    else if(a.t==='mode'){ if(a.m!=='normal'){ showCallout(a,st); Sound.calza(); } }
+    else if(a.t==='dudo'||a.t==='calza'||a.t==='sic'){
+      Scene3D.bubble(a.by,a.t,0,0,3,pname(a.by)); a.t==='calza'?Sound.calza():Sound.dudo(); showCallout(a,st);
       const who=st.players.find(p=>p.id===a.by);
-      if(avatarCfg(who?.avatar).species==='dog') setTimeout(()=>Sound.bark(a.t==='dudo'?3:2),150);
-      else Sound.speak(a.t==='dudo'?'¡Dudo!':'¡Calzo!',0.75+((who?.name||'').length%5)*0.12);
+      if(avatarCfg(who?.avatar).species==='dog') setTimeout(()=>Sound.bark(a.t==='calza'?2:3),150);
+      else Sound.speak(a.t==='dudo'?'¡Dudo!':a.t==='sic'?'¡Siciliana!':'¡Calzo!',0.75+((who?.name||'').length%5)*0.12);
     }
   }
   if(st.phase==='reveal' && st.result && App.revealSeq!==st.actSeq){ App.revealSeq=st.actSeq; beginReveal(st); }
@@ -2088,19 +2256,27 @@ function syncLog(st){ for(const l of st.log||[]) if(l.id>App.seenLog){ App.seenL
 /* ---------- Aufdecken ---------- */
 /* große Ansage: wer hat Dudo / Calzo gerufen, und worauf */
 function showCallout(a,st){
-  const who=st.players.find(p=>p.id===a.by), b=st.result||{q:st.bid?.q,f:st.bid?.f,bidder:st.bid?.by};
-  const me=a.by===App.pid, bidderMe=b.bidder===App.pid;
-  const sub = a.t==='dudo'
-    ? `${me?'Du zweifelst':'zweifelt'} ${bidderMe?'dein':(esc(pname(b.bidder))+'s')} Gebot an: ${b.q} ×${svgDie(b.f)}`
-    : `${me?'Du behauptest':'behauptet'}: genau ${b.q} ×${svgDie(b.f)} liegen auf dem Tisch`;
-  const el=$('#callout'); el.className=a.t==='dudo'?'dudo':'calza';
-  el.innerHTML=`<div class="who"><img alt="" src="${AvatarKit.thumb(who?.avatar)}">${me?'Du rufst':esc(who?.name)+' ruft'}</div><div class="big">${a.t==='dudo'?'¡DUDO!':'¡CALZO!'}</div><div class="sub">${sub}</div>`;
+  const who=st.players.find(p=>p.id===a.by), me=a.by===App.pid;
+  const b=st.result||{q:st.bid?.q,f:st.bid?.f,bidder:st.bid?.by,blind:st.bid?.blind,claim:null};
+  const bidHtml=(q,f,blind)=>`${q} ×${blind?svgDie(0):svgDie(f)}`;
+  const nameOf=id=>id===App.pid?'dein':esc(pname(id))+'s';
+  let cls='dudo', big='¡DUDO!', sub='';
+  if(a.t==='dudo' && a.claim){ const c=b.claim||{}; sub=`${me?'Du zweifelst':'zweifelt'} ${nameOf(c.by)} ${c.t==='paso'?'Paso':'Picao ('+c.n+' Adler)'} an`; }
+  else if(a.t==='dudo') sub=`${me?'Du zweifelst':'zweifelt'} ${nameOf(b.bidder)} Gebot an: ${bidHtml(b.q,b.f,b.blind)}`;
+  else if(a.t==='sic'){ big='¡SICILIANA!'; sub=`zweifelt doppelt an: ${bidHtml(b.q,b.f,b.blind)} – es geht um zwei Würfel, Adler zählen nicht`; }
+  else if(a.t==='calza'){ cls='calza'; big='¡CALZO!'; sub=`${me?'Du behauptest':'behauptet'}: genau ${bidHtml(b.q,b.f,b.blind)} liegen auf dem Tisch`; }
+  else if(a.t==='paso'){ cls='paso'; big='¡PASO!'; sub=`${me?'Du behauptest':'behauptet'}: alle ${me?'deine':'seine/ihre'} Würfel zeigen dasselbe`; }
+  else if(a.t==='picao'){ cls='picao'; big='¡PICAO!'; sub=`${me?'Du behauptest':'behauptet'}: ${a.n} Adler im Becher – die Richtung dreht sich`; }
+  else if(a.t==='mode'){ cls='paso'; big=a.m==='abierto'?'ABIERTO':'CERRADO'; sub=a.m==='abierto'?'Alle sehen die Würfel der anderen – nur nicht die eigenen':`Nur ${me?'du darfst':esc(pname(a.by))+' darf'} unter den Becher schauen`; }
+  const el=$('#callout'); el.className=cls;
+  el.innerHTML=`<div class="who"><img alt="" src="${AvatarKit.thumb(who?.avatar)}">${me?'Du rufst':esc(who?.name)+(a.t==='mode'?' wählt':' ruft')}</div><div class="big">${big}</div><div class="sub">${sub}</div>`;
   void el.offsetWidth; el.classList.remove('hide'); clearTimeout(showCallout.t); showCallout.t=setTimeout(()=>el.classList.add('hide'),2650);
 }
 function beginReveal(st){
   const r=st.result; if(Scene3D.peeking){ Scene3D.setPeek(false); sendPeek(false); }
-  const plan=revealPlan(r,st.players), match=v=>v===r.f||(r.wild&&r.f!==1&&v===1);
-  const head=`<h3>${r.t==='dudo'?'¡Dudo!':'¡Calzo!'}</h3><p class="muted small" style="text-align:center;margin:0">${esc(pname(r.caller))} ${r.t==='dudo'?'zweifelt':'sagt „genau“ zu'}: <b style="color:var(--ink)">${r.q} × ${FACE_NAMES[r.f]}</b> von ${esc(pname(r.bidder))}${r.wild&&r.f!==1?' · Adler zählen mit':''}</p>`;
+  const plan=revealPlan(r,st.players), match=resultMatch(r);
+  const what = r.claim ? (r.claim.t==='paso'?`den Paso von ${esc(pname(r.claim.by))}`:`den Picao von ${esc(pname(r.claim.by))} (${r.claim.n} Adler)`) : null;
+  const head=`<h3>${r.claim?'¡Dudo!':r.t==='dudo'?'¡Dudo!':r.t==='sic'?'¡Siciliana!':'¡Calzo!'}</h3><p class="muted small" style="text-align:center;margin:0">${esc(pname(r.caller))} ${what?'zweifelt '+what+' an':r.t==='calza'?'sagt „genau“ zu':'zweifelt'}${what?'':`: <b style="color:var(--ink)">${r.q} × ${FACE_NAMES[r.f]}</b>${r.blind?' (blind geboten)':''} von ${esc(pname(r.bidder))}${r.wild&&r.f!==1?' · Adler zählen mit':''}`}</p>`;
   const rows=plan.steps.map(x=>`<li class="wait" data-id="${esc(x.id)}"><span class="nm">${esc(pname(x.id))}</span>${r.dice[x.id].map(()=>svgDie(0)).join('')}</li>`).join('');
   $('#reveal').innerHTML=head+`<div class="cnt" id="rcnt">0</div><ul>${rows}</ul><p class="verdict" id="verdict"></p>`;
   $('#reveal').classList.remove('hide'); $('#bidcard').classList.add('hide');
@@ -2111,7 +2287,9 @@ function beginReveal(st){
     onCount:(total,id,j)=>{ Sound.count(total); const c=$('#rcnt'); if(c) c.textContent=total; rowOf(id)?.querySelectorAll('svg.cand')[j]?.classList.add('hit'); },
     onDone:()=>{
       const tn=pname(r.target); let v;
-      if(r.t==='dudo') v = r.count>=r.q ? `Stimmt! Es liegen ${r.count}. ${tn} verliert einen Würfel.` : `Gelogen! Nur ${r.count}. ${tn} verliert einen Würfel.`;
+      if(r.claim) v = r.claim.ok ? `Stimmt! ${tn} verliert einen Würfel.` : `Gelogen! ${tn} verliert einen Würfel.`;
+      else if(r.t==='sic') v = r.count>=r.q ? `Stimmt! Es liegen ${r.count}. ${tn} verliert ${-r.applied===2?'zwei Würfel':'Würfel'}.` : `Gelogen! Nur ${r.count}. ${tn} verliert ${-r.applied===2?'zwei Würfel':'Würfel'}.`;
+      else if(r.t==='dudo') v = r.count>=r.q ? `Stimmt! Es liegen ${r.count}. ${tn} verliert einen Würfel.` : `Gelogen! Nur ${r.count}. ${tn} verliert einen Würfel.`;
       else v = r.count===r.q ? `Volltreffer! ${tn} ${r.applied>0?'bekommt einen Würfel zurück':'hatte recht'}.` : `Daneben – es sind ${r.count}. ${tn} verliert einen Würfel.`;
       const out=App.st.players.find(p=>p.id===r.target)?.n===0; if(out) v+=` ${tn} ist raus!`;
       const ve=$('#verdict'); if(ve) ve.textContent=v;
@@ -2130,7 +2308,7 @@ function showOver(st){
 /* ---------- HUD ---------- */
 function presetBid(st){
   const wild=wildNow(st);
-  if(st.bid){ App.selF=st.bid.f; App.selQ=minValidQ(st,st.bid.f)??st.bid.q; if(st.pal) return; }
+  if(st.bid){ App.selF=st.bid.blind?0:st.bid.f; App.selQ=minValidQ(st,App.selF)??st.bid.q; if(st.pal) return; }
   else{
     let f=2; if(App.myDice?.round===st.round){ const c={}; for(const v of App.myDice.dice) if(!(wild&&v===1)) c[v]=(c[v]||0)+1; let best=0; for(const k in c) if(c[k]>best||(c[k]===best&&+k>f)){ best=c[k]; f=+k; } }
     App.selF=f; App.selQ=minValidQ(st,f)||1;
@@ -2140,7 +2318,7 @@ function renderHud(){
   const st=App.st; if(!st||st.phase==='lobby') return;
   const meP=me(), total=totalDice(st), cur=st.players[st.turn];
   $('#info').innerHTML=`${App.role==='solo'?'Solo-Tisch':'Tisch <b>'+esc(st.code)+'</b>'} · Runde ${st.round} · <b>${total}</b> Würfel im Spiel${st.pal?' · <b>Obligar!</b>':''}`;
-  $('#rulechip').textContent=rulesSummary(st.rules);
+  $('#rulechip').textContent=rulesSummary(st.rules); $('#rulechip').title=rulesSummary(st.rules);
   // Host: Offline-Spieler von Bots übernehmen lassen
   $('#offline').innerHTML = isHost() ? st.players.filter(p=>p.online===false && !p.autopilot && p.n>0).map(p=>`<button class="mini" data-auto="${esc(p.id)}">🤖 Bot spielt für ${esc(p.name)}</button>`).join('') : '';
   const myTurn=st.phase==='bidding'&&cur?.id===App.pid&&!App.rolling;
@@ -2153,9 +2331,12 @@ function renderHud(){
     let html;
     if(st.phase==='rolling'||App.rolling) html='<span class="msg">🎲 Alle schütteln ihre Becher …</span>';
     else if(st.bid){ const bp=pl(st.bid.by), prev=(st.bids||[]).slice(-2,-1)[0];
-      html=`<img alt="" src="${AvatarKit.thumb(bp?.avatar)}"><span class="nm">${esc(bp?.name)}</span><span class="bid">${st.bid.q} ×${svgDie(st.bid.f)}</span>`
+      html=`<img alt="" src="${AvatarKit.thumb(bp?.avatar)}"><span class="nm">${esc(bp?.name)}</span><span class="bid">${st.bid.q} ×${svgDie(st.bid.blind?0:st.bid.f)}</span>`
+        +(st.claim?`<span class="you" style="color:${st.claim.t==='paso'?'#7fb8f0':'#c9a0f0'}">${esc(pname(st.claim.by))}: ${st.claim.t==='paso'?'Paso!':'Picao! '+st.claim.n+' Adler'}</span>`:'')
         +(myTurn?'<span class="you">Du bist dran!</span>':'')
-        +(prev?`<span class="prev">vorher ${esc(pl(prev.by)?.name)} ${prev.q}×${svgDie(prev.f)}</span>`:''); }
+        +(prev?`<span class="prev">vorher ${esc(pl(prev.by)?.name)} ${prev.q}×${svgDie(prev.f||0)}</span>`:''); }
+    else if(st.modePending) html=`<img alt="" src="${AvatarKit.thumb(cur?.avatar)}"><span class="msg">${myTurn?'Du wählst':esc(cur?.name)+' wählt'} die Art des Obligar …</span>`;
+    else if(st.blindPending) html=`<img alt="" src="${AvatarKit.thumb(cur?.avatar)}"><span class="msg">${myTurn?'Blind bieten oder nachschauen?':esc(cur?.name)+' überlegt, ob blind geboten wird … (Becher bleiben zu)'}</span>`;
     else html = myTurn ? '<span class="msg" style="padding-left:12px">Du bist dran – eröffne die Runde!</span>'
       : `<img alt="" src="${AvatarKit.thumb(cur?.avatar)}"><span class="msg">${esc(cur?.name)} eröffnet …</span>`;
     $('#bidcard').innerHTML=html;
@@ -2172,23 +2353,48 @@ function renderHud(){
   if(myTurn && $('#bidbar').classList.contains('hide')){ App.ctrlAt=Date.now(); document.activeElement?.blur?.(); }
   $('#bidbar').classList.toggle('hide',!myTurn);
   if(myTurn) renderCtrl(st);
-  const canPeek=meP&&meP.n>0&&['rolling','bidding'].includes(st.phase)&&!App.rolling;
+  const canPeek=peekAllowed(st,meP);
+  if(!canPeek && Scene3D.peeking){ Scene3D.setPeek(false); sendPeek(false); }
+  const anyCalzo=st.rules.calzoAny&&!myTurn&&canCalza(st,App.pid);
+  if(anyCalzo && $('#btnCalzoAny').classList.contains('hide')) App.anyAt=Date.now();
+  $('#btnCalzoAny').classList.toggle('hide',!anyCalzo);
+  if(st.phase==='bidding'&&st.oblMode==='abierto'&&st.pal) renderOpenPanel(); else if(st.phase!=='reveal') $('#reveal').classList.add('hide');
   $('#peekbtn').classList.toggle('hide',!canPeek);
   $('#peekbtn').innerHTML=Scene3D.peeking?'🫣 Becher zu':'👀 <span class="lng">Unter den Becher </span>luschern <span class="muted small lng">· Leertaste</span>';
   $('#peekbtn').classList.toggle('on',!!Scene3D.peeking);
 }
 function renderCtrl(st){
-  const wild=wildNow(st), total=totalDice(st);
+  const wild=wildNow(st), total=totalDice(st), dec=$('#decide');
+  const deciding=st.modePending||st.blindPending;
+  dec.classList.toggle('hide',!deciding);
+  $$('#ctrl .qrow, #ctrl .acts').forEach(e=>e.classList.toggle('hide',deciding));
+  if(st.modePending){
+    dec.innerHTML=`<p>Du bist im Obligar! Wie wird diese Runde gespielt?</p><div class="row"><button class="opt loud" data-mode="normal">Normal<small>wie immer</small></button><button class="opt" data-mode="abierto">Abierto<small>alle sehen die anderen, nicht sich selbst</small></button><button class="opt" data-mode="cerrado">Cerrado<small>nur du darfst schauen</small></button></div>`;
+    return;
+  }
+  if(st.blindPending){
+    App.blindQ=Math.max(1,Math.min(total,App.blindQ||1));
+    dec.innerHTML=`<p>Blind bieten, bevor du schaust?</p><div class="qrow"><div class="q"><button data-bq="-1" aria-label="weniger">−</button><b>${App.blindQ}</b><button data-bq="1" aria-label="mehr">+</button></div><span class="muted">×</span>${svgDie(0)}</div>
+      <div class="row"><button class="loud" data-blind="1">${App.blindQ} × ? blind bieten</button><button data-look="1">Nachschauen &amp; normal bieten</button></div>`;
+    return;
+  }
   App.selQ=Math.max(1,Math.min(total,App.selQ));
   $('#qv').textContent=App.selQ;
-  $('#faces').innerHTML=[1,2,3,4,5,6].map(f=>{
-    const blocked=(st.pal&&st.bid&&f!==st.bid.f)||(wild&&f===1&&(!st.rules.aceBids||(!st.bid&&!st.rules.aceOpen)));
+  if(st.bid?.blind){ App.selF=0;
+    $('#faces').innerHTML=`<button type="button" data-f="0" class="on" aria-label="verdeckte Augenzahl">${svgDie(0)}</button><span class="muted small" style="align-self:center">verdeckt (blind geboten)</span>`; }
+  else $('#faces').innerHTML=[1,2,3,4,5,6].map(f=>{
+    const blocked=(st.pal&&st.bid&&f!==st.bid.f)||(wild&&f===1&&(!(st.rules.aceBids||(!st.bid&&st.rules.falseStart))||(!st.bid&&!st.rules.aceOpen&&!st.rules.falseStart)));
     return `<button type="button" data-f="${f}" class="${f===App.selF?'on':''}" ${blocked?'disabled':''} aria-label="${FACE_NAMES[f]}">${svgDie(f)}</button>`; }).join('');
   const err=validBid(st,App.selQ,App.selF);
-  $('#btnBid').disabled=!!err; $('#btnBid').textContent=err?'Bieten':`${App.selQ} × ${FACE_NAMES[App.selF]} bieten`;
+  $('#btnBid').disabled=!!err; $('#btnBid').textContent=err?'Bieten':`${App.selQ} × ${st.bid?.blind?'?':FACE_NAMES[App.selF]} bieten`;
   $('#hint').textContent=err&&err!=='Biete mindestens einen Würfel.'?err:'';
   $('#btnDudo').disabled=!st.bid;
-  $('#btnCalza').classList.toggle('hide',!st.rules.calza); $('#btnCalza').disabled=!st.bid;
+  $('#btnDudo').textContent= st.claim ? `¡Dudo! (${st.claim.t==='paso'?'Paso':'Picao'} anzweifeln)` : '¡Dudo!';
+  $('#btnCalza').classList.toggle('hide',!st.rules.calza); $('#btnCalza').disabled=!canCalza(st,App.pid);
+  $('#btnPaso').classList.toggle('hide',!st.rules.paso); $('#btnPaso').disabled=!canPaso(st,App.pid);
+  $('#btnPicao').classList.toggle('hide',!st.rules.picao); $('#btnPicao').disabled=!canPicao(st); $('#btnPicao').textContent=`¡Picao! (${st.picaoN||2} Adler)`;
+  $('#btnSic').classList.toggle('hide',!st.rules.sic||!canSic(st));
+  $('#acts2').classList.toggle('hide',!(st.rules.paso||st.rules.picao||(st.rules.sic&&canSic(st))));
 }
 
 /* ---------- Lobby ---------- */
@@ -2202,7 +2408,10 @@ function renderLobby(){
       <button class="mini ghost" data-mv="${esc(p.id)}" data-d="-1" ${i===0?'disabled':''} aria-label="nach vorne">▲</button>
       ${p.id!==App.pid?`<button class="mini ghost" data-rm="${esc(p.id)}" aria-label="entfernen">✕</button>`:''}`
     :`<span class="muted">🎲 × <b style="color:var(--ink)">${p.start}</b></span>`}</li>`).join('');
-  $$('#lobby [data-rule]').forEach(cb=>{ const k=cb.dataset.rule; cb.checked=!!st.rules[k]; cb.disabled=!H||(k==='aceBids'&&!st.rules.wild)||(k==='aceOpen'&&!(st.rules.wild&&st.rules.aceBids)); });
+  $$('#lobby [data-rule]').forEach(cb=>{ const k=cb.dataset.rule; cb.checked=!!st.rules[k]; const need={aceBids:st.rules.wild,aceOpen:st.rules.wild&&st.rules.aceBids,falseStart:st.rules.wild,calzoAny:st.rules.calza,calzoHalf:st.rules.calza,pasoFull:st.rules.paso,pasoDiff:st.rules.paso,oblTypes:st.rules.pal,blind:st.rules.pal};
+    cb.disabled=!H||(k in need&&!need[k]); });
+  const extra=['falseStart','calzoAny','calzoHalf','paso','picao','sic','oblTypes','blind'].filter(k=>st.rules[k]).length;
+  $('#morerules summary').textContent=`Weitere Hausregeln${extra?` (${extra} an)`:''}`;
   $('#rulehint').textContent=H?'Du bist Host und legst die Regeln fest.':'Der Host legt die Regeln fest.';
   $('#btnStart').disabled=st.players.length<2; $('#btnStart').textContent=st.players.length<2?'Warte auf Mitspieler …':'Spiel starten';
   $('#btnBot').disabled=st.players.length>=MAX_PLAYERS;
@@ -2247,6 +2456,15 @@ function wire(){
   $('#btnBid').onclick=guarded(()=>({t:'bid',q:App.selQ,f:App.selF}));
   $('#btnDudo').onclick=guarded(()=>({t:'dudo'}));
   $('#btnCalza').onclick=guarded(()=>({t:'calza'}));
+  $('#btnPaso').onclick=guarded(()=>({t:'paso'}));
+  $('#btnPicao').onclick=guarded(()=>({t:'picao'}));
+  $('#btnSic').onclick=guarded(()=>({t:'sic'}));
+  $('#btnCalzoAny').onclick=()=>{ if(Date.now()-(App.anyAt||0)<700) return; act({t:'calza'}); };
+  $('#decide').onclick=e=>{ const b=e.target.closest('button'); if(!b||Date.now()-(App.ctrlAt||0)<700) return;
+    if(b.dataset.mode) act({t:'mode',m:b.dataset.mode});
+    else if(b.dataset.bq){ App.blindQ=(App.blindQ||1)+(+b.dataset.bq); renderCtrl(App.st); }
+    else if(b.dataset.blind) act({t:'blind',q:App.blindQ||1});
+    else if(b.dataset.look) act({t:'look'}); };
   // Luschern
   const togglePeek=()=>{ if($('#peekbtn').classList.contains('hide')) return; const on=!Scene3D.peeking; Scene3D.setPeek(on); sendPeek(on); Sound.peek(); renderHud(); };
   $('#peekbtn').onclick=togglePeek; Scene3D.onCupClick(togglePeek);
