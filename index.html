@@ -1704,19 +1704,23 @@ const Scene3D = (()=>{
   function drawEmoji(g,w,h,e){ g.fillStyle='rgba(255,250,240,.95)'; g.beginPath(); g.arc(w/2,h/2,w/2-4,0,Math.PI*2); g.fill(); g.font='78px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(e,w/2,h/2+5); }
   function drawCount(g,w,h,n,f){ g.fillStyle='rgba(24,16,12,.88)'; g.beginPath(); g.roundRect(6,6,w-12,h-12,40); g.fill(); g.strokeStyle='#ffb347'; g.lineWidth=6; g.stroke();
     g.fillStyle='#ffcf7a'; g.font='900 96px "Figtree",sans-serif'; g.textAlign='right'; g.textBaseline='middle'; g.fillText(n+' ×',w/2+18,h/2+6); drawFace(g,104,f,w/2+30,h/2-52,'#fbf7ee','#1b1b1b'); }
-  function drawBubble(g,w,h,kind,q,f,name){
+  /* Sprechblase seitlich am Kopf: side 'L' = Spitze links (Blase steht rechts vom Kopf), 'R' = Spitze rechts */
+  function drawBubble(g,w,h,kind,q,f,name,side='L'){
     const col= {dudo:'#d6312a',sic:'#a51c14',calza:'#e0a524',paso:'#2f6faa',picao:'#7c4fa0'}[kind]||'#fffaf0', ink=kind==='bid'?'#2a1a10':kind==='calza'?'#2a1606':'#fff';
-    const bh=h-38;
-    g.fillStyle=col; g.beginPath(); g.roundRect(8,8,w-16,bh,34); g.fill(); g.beginPath(); g.moveTo(w/2-22,bh+6); g.lineTo(w/2,h-4); g.lineTo(w/2+22,bh+6); g.fill();
-    g.strokeStyle='rgba(0,0,0,.35)'; g.lineWidth=4; g.beginPath(); g.roundRect(8,8,w-16,bh,34); g.stroke();
-    g.fillStyle=ink; g.globalAlpha=0.75; g.font='700 30px "Figtree",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
-    g.fillText(String(name||'').slice(0,16)+(kind==='bid'?' bietet':' ruft'),w/2,46); g.globalAlpha=1;
-    const cy=8+bh*0.62;
-    if(kind==='bid'){ g.font='900 76px "Figtree",sans-serif'; g.textAlign='right'; g.fillText(q+' ×',w/2+4,cy+4); drawFace(g,86,f,w/2+14,cy-43,'#fff','#222'); g.lineWidth=4; g.strokeStyle='#2a1a10'; g.beginPath(); g.roundRect(w/2+17,cy-40,80,80,15); g.stroke(); }
-    else if(kind==='picao'){ g.font='900 60px "Rye","Figtree",serif'; g.textAlign='center'; g.fillText('¡PICAO!',w/2,cy-10); g.font='800 30px "Figtree",sans-serif'; g.fillText(q+' Adler im Becher',w/2,cy+38); }
-    else { const t={dudo:'¡DUDO!',calza:'¡CALZO!',paso:'¡PASO!',sic:'¡SICILIANA!'}[kind]; g.font=`900 ${t.length>8?50:72}px "Rye","Figtree",serif`; g.textAlign='center'; g.fillText(t,w/2,cy+4); }
+    const T=44, bx=side==='L'?T:6, bw=w-T-6, by=6, bh=h-12, cx=bx+bw/2;
+    const body=()=>{ g.beginPath(); g.roundRect(bx,by,bw,bh,30); };
+    // Spitze zeigt zum Mund
+    g.fillStyle=col; g.beginPath();
+    if(side==='L'){ g.moveTo(bx+4,h*0.5-20); g.lineTo(4,h*0.6); g.lineTo(bx+4,h*0.5+16); } else { g.moveTo(bx+bw-4,h*0.5-20); g.lineTo(w-4,h*0.6); g.lineTo(bx+bw-4,h*0.5+16); }
+    g.fill(); body(); g.fill();
+    g.strokeStyle='rgba(0,0,0,.4)'; g.lineWidth=4; body(); g.stroke();
+    g.fillStyle=ink; g.globalAlpha=0.75; g.font='700 28px "Figtree",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(String(name||'').slice(0,16)+(kind==='bid'?' bietet':' ruft'),cx,by+32); g.globalAlpha=1;
+    const cy=by+bh*0.63;
+    if(kind==='bid'){ g.font='900 72px "Figtree",sans-serif'; g.textAlign='right'; g.fillText(q+' ×',cx+2,cy+4); drawFace(g,80,f,cx+12,cy-40,'#fff','#222'); g.lineWidth=4; g.strokeStyle='#2a1a10'; g.beginPath(); g.roundRect(cx+15,cy-37,74,74,14); g.stroke(); }
+    else if(kind==='picao'){ g.font='900 56px "Rye","Figtree",serif'; g.textAlign='center'; g.fillText('¡PICAO!',cx,cy-10); g.font='800 28px "Figtree",sans-serif'; g.fillText(q+' Adler im Becher',cx,cy+34); }
+    else { const t={dudo:'¡DUDO!',calza:'¡CALZO!',paso:'¡PASO!',sic:'¡SICILIANA!'}[kind]; g.font=`900 ${t.length>8?46:66}px "Rye","Figtree",serif`; g.textAlign='center'; g.fillText(t,cx,cy+4); }
   }
-
 
   /* ---------- Sitzplätze ---------- */
   function buildSeats(players){
@@ -1736,7 +1740,7 @@ const Scene3D = (()=>{
       const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.158,32),new THREE.MeshBasicMaterial({color:'#050302',transparent:true,opacity:0.9})); shadow.rotation.x=-Math.PI/2; shadow.position.set(CUP_X,TABLE_Y+0.002,CUP_Z); g.add(shadow);
       const emoji=spriteFromCanvas(128,128,drawEmoji,0.085); emoji.position.set(0,1.86,0.05); emoji.center.set(-1.2,-0.05); emoji.visible=false; g.add(emoji);
       const label=spriteFromCanvas(320,110,drawLabel,0.062); label.position.set(0,1.86,0.05); label.center.set(0.5,0); g.add(label);
-      const bubble=spriteFromCanvas(320,230,drawBubble,0.16); bubble.position.set(0,1.86,0.05); bubble.center.set(0.5,-0.47); bubble.visible=false; g.add(bubble);
+      const bubble=spriteFromCanvas(360,200,drawBubble,0.125); bubble.position.set(0.3,1.45,0.1); bubble.center.set(0,0.4); bubble.visible=false; g.add(bubble);
       const s={id:p.id,group:g,av,cupRig,pivot,cup,diceG,ring,label,bubble,shadow,emoji,emojiUntil:0,remotePeek:false,peekS:0,rowOrder:[],shaking:false,lift:0,holdCup:false,bubbleUntil:0,isLocal:p.id===localId, labelKey:''};
       if(s.isLocal){ av.firstPerson(true); label.visible=false; }
       seats.push(s);
@@ -1775,6 +1779,21 @@ const Scene3D = (()=>{
   }
 
   let timers=[], focusSeat=null, centerSprite=null;
+  const _cr=new THREE.Vector3(), _cf=new THREE.Vector3(), _hw=new THREE.Vector3(), _rel=new THREE.Vector3();
+  /* Sprechblase neben dem Gesicht: auf Nasenhöhe, seitlich vom Kopf, Spitze zeigt zum Mund */
+  function placeBubble(s){
+    s.av.head.getWorldPosition(_hw);
+    _cr.set(1,0,0).applyQuaternion(camera.quaternion); _cf.set(0,0,-1).applyQuaternion(camera.quaternion);
+    _rel.copy(_hw).sub(camera.position); const z=Math.max(0.1,_rel.dot(_cf)), x=_rel.dot(_cr);
+    const ndcX=x/(z*Math.tan(camera.fov*Math.PI/360)*camera.aspect);
+    let side=s.bubbleSide||'L';
+    if(side==='L' && ndcX>0.3) side='R'; else if(side==='R' && ndcX<0.1) side='L';
+    if(side!==s.bubbleSide){ s.bubbleSide=side; if(s.bubbleArgs) s.bubble.userData.redraw(...s.bubbleArgs,side); }
+    const sign=side==='L'?1:-1;
+    _hw.addScaledVector(_cr,0.3*sign); _hw.y-=0.05;
+    s.group.worldToLocal(_hw); s.bubble.position.copy(_hw);
+    s.bubble.center.set(side==='L'?0:1,0.4);
+  }
   function later(sec,fn){ timers.push(setTimeout(fn,Math.max(0,sec)*1000)); }
   function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
 
@@ -1818,7 +1837,7 @@ const Scene3D = (()=>{
       if(!aliveIds.includes(localId)) setTimeout(()=>onDone&&onDone(),dur*1000);
     },
     showMyDice(dice){ const me=S(localId); if(me && !me.shaking) placeDice(me,dice); },
-    bubble(id,kind,q,f,secs=3.2,name=''){ const s=S(id); if(!s) return; if(kind==='bid') for(const o of seats) if(o!==s && o.bubbleKind==='bid') o.bubble.visible=false; s.bubbleKind=kind; s.bubble.userData.redraw(kind,q,f,name); s.bubble.visible=!s.isLocal; s.bubbleUntil=tNow+secs; s.bubble.scale.multiplyScalar(0.01); const sc=s.bubble.scale; tween(0.35,p=>{ const k=0.16*(0.2+0.8*easeOut(p))+Math.sin(p*Math.PI)*0.03; sc.set(k*320/230,k,1); }); if(kind==='dudo'||kind==='sic') s.av.setMood('angry',2,tNow); else if(kind==='bid') s.av.setMood('happy',1.2,tNow); else s.av.setMood(kind==='calza'?'shock':'smirk',2,tNow); },
+    bubble(id,kind,q,f,secs=3.2,name=''){ const s=S(id); if(!s) return; if(kind==='bid') for(const o of seats) if(o!==s && o.bubbleKind==='bid') o.bubble.visible=false; s.bubbleKind=kind; s.bubbleArgs=[kind,q,f,name]; s.bubbleSide=s.bubbleSide||'L'; s.bubble.userData.redraw(kind,q,f,name,s.bubbleSide); s.bubble.visible=!s.isLocal; s.bubbleUntil=tNow+secs; s.bubble.scale.multiplyScalar(0.01); const sc=s.bubble.scale; tween(0.35,p=>{ const k=0.125*(0.2+0.8*easeOut(p))+Math.sin(p*Math.PI)*0.02; sc.set(k*360/200,k,1); }); if(kind==='dudo'||kind==='sic') s.av.setMood('angry',2,tNow); else if(kind==='bid') s.av.setMood('happy',1.2,tNow); else s.av.setMood(kind==='calza'?'shock':'smirk',2,tNow); },
     setPeek(on){ peek=!!on; },
     get peeking(){ return peek; },
     /* Aufdecken: Becher nacheinander heben (ab dem Bieter), Würfel als Reihe, Zähler in der Tischmitte */
@@ -1899,6 +1918,7 @@ const Scene3D = (()=>{
       if(s.emoji.visible && tNow>s.emojiUntil) s.emoji.visible=false;
       s.ring.material.opacity += (((s.turn&&mode==='game')?0.6+0.35*Math.sin(tNow*5):0)-s.ring.material.opacity)*Math.min(1,dt*6);
       if(s.bubble.visible && tNow>s.bubbleUntil && s.bubbleUntil>0) s.bubble.visible=false;
+      if(s.bubble.visible) placeBubble(s);
       s.av.update(dt,tNow);
     }
     // Kamera
